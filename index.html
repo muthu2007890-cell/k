@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accessible, responsive internship listing board built with semantic HTML, modern CSS, and vanilla JavaScript."
+    />
+    <title>LaunchPad — Responsive Internship Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to internship listings</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LP</span>
+          <div>
+            <p class="brand-name">LaunchPad</p>
+            <p class="brand-tagline">Student Internship Board</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <button
+            type="button"
+            class="nav-btn is-active"
+            id="nav-all-btn"
+            aria-pressed="true"
+          >
+            All Roles
+            <span class="badge-count" id="all-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="nav-btn"
+            id="nav-saved-btn"
+            aria-pressed="false"
+          >
+            Saved
+            <span class="badge-count" id="saved-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-content" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Verified student opportunities</p>
+        <h1 id="page-title">Find an internship that fits your skills</h1>
+        <p class="hero-subtitle">
+          Browse beginner-friendly internships across engineering, design, data,
+          and cloud. Search by skill, filter by domain, and save roles to review
+          later.
+        </p>
+
+        <dl class="stats-grid" aria-label="Board summary">
+          <div class="stat-card">
+            <dt>Open roles</dt>
+            <dd id="stat-total">0</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Remote friendly</dt>
+            <dd id="stat-remote">0</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Domains</dt>
+            <dd id="stat-domains">0</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Saved by you</dt>
+            <dd id="stat-saved">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="controls-section" aria-label="Search and filter internships">
+        <form id="filter-form" class="filter-form" role="search" novalidate>
+          <div class="field-group field-search">
+            <label for="search-input">Search internships</label>
+            <div class="search-wrap">
+              <input
+                type="search"
+                id="search-input"
+                name="search"
+                placeholder="Role, company, skill, or city (e.g. React, Python)"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="Clear search query"
+                hidden
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="domain-select">Domain</label>
+            <select id="domain-select" name="domain">
+              <option value="all">All domains</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="mode-select">Work mode</label>
+            <select id="mode-select" name="mode">
+              <option value="all">All modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select" name="sort">
+              <option value="newest">Newest posted</option>
+              <option value="stipend-desc">Highest stipend</option>
+              <option value="deadline-asc">Deadline soonest</option>
+              <option value="title-asc">Title (A–Z)</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="toolbar-bottom">
+          <div
+            class="chip-group"
+            id="domain-chips"
+            role="group"
+            aria-label="Quick filter by domain"
+          ></div>
+
+          <button type="button" id="reset-filters-btn" class="btn btn-ghost">
+            Reset filters
+          </button>
+        </div>
+
+        <div class="results-bar">
+          <p
+            id="results-status"
+            class="results-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Loading internships…
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="listings-heading" class="listings-section">
+        <h2 id="listings-heading" class="sr-only">Internship listings</h2>
+
+        <div id="loading-state" class="state-card" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>Loading internships…</h3>
+          <p>Fetching the latest student roles.</p>
+        </div>
+
+        <div id="error-state" class="state-card state-error" role="alert" hidden>
+          <h3>Unable to load internship listings</h3>
+          <p id="error-message">
+            Something went wrong while fetching the internship data. Please try
+            again.
+          </p>
+          <div class="state-actions">
+            <button type="button" id="retry-btn" class="btn btn-primary">
+              Try again
+            </button>
+            <button type="button" id="load-fallback-btn" class="btn btn-secondary">
+              Load sample data
+            </button>
+          </div>
+        </div>
+
+        <div id="empty-state" class="state-card" hidden>
+          <h3 id="empty-title">No internships match your filters</h3>
+          <p id="empty-message">
+            Try removing a filter or searching for a broader keyword.
+          </p>
+          <div class="state-actions">
+            <button type="button" id="empty-reset-btn" class="btn btn-primary">
+              Reset all filters
+            </button>
+          </div>
+        </div>
+
+        <div id="internship-grid" class="internship-grid" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>LaunchPad</strong> — Responsive Internship Board built with
+          semantic HTML, CSS Grid, and vanilla JavaScript.
+        </p>
+        <p class="footer-note">
+          All listings shown are fictional seed data for demonstration purposes.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Accessible Role Details & Quick Apply Modal -->
+    <div
+      id="details-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-panel" role="document">
+        <div class="modal-header">
+          <div>
+            <p id="modal-company" class="modal-company"></p>
+            <h2 id="modal-title"></h2>
+          </div>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="icon-close-btn"
+            aria-label="Close internship details"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="modal-meta" class="modal-meta"></div>
+          <p id="modal-description" class="modal-description"></p>
+
+          <h3>Skills required</h3>
+          <ul id="modal-skills" class="skill-list"></ul>
+
+          <h3>What you will learn</h3>
+          <ul id="modal-highlights" class="highlight-list"></ul>
+
+          <section class="apply-section" aria-labelledby="apply-heading">
+            <h3 id="apply-heading">Quick apply (demo)</h3>
+            <form id="apply-form" novalidate>
+              <div class="apply-grid">
+                <div class="field-group">
+                  <label for="applicant-name">Full name</label>
+                  <input
+                    type="text"
+                    id="applicant-name"
+                    name="name"
+                    required
+                    autocomplete="name"
+                    placeholder="e.g. Muthukrishnan"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="applicant-email">Email address</label>
+                  <input
+                    type="email"
+                    id="applicant-email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                  />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="applicant-portfolio">Portfolio or GitHub URL</label>
+                <input
+                  type="url"
+                  id="applicant-portfolio"
+                  name="portfolio"
+                  placeholder="https://github.com/your-username"
+                />
+              </div>
+              <p id="apply-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+              <div class="modal-actions">
+                <button type="submit" id="apply-submit-btn" class="btn btn-primary">
+                  Submit demo application
+                </button>
+                <button type="button" id="modal-save-btn" class="btn btn-secondary">
+                  Save role
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast-region"
+      class="toast-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
