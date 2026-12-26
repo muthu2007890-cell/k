@@ -1,0 +1,200 @@
+[
+  {
+    "id": "int-101",
+    "title": "Frontend Developer Intern",
+    "company": "BrightGrid Labs",
+    "initials": "BG",
+    "color": "#1d4ed8",
+    "domain": "Full Stack",
+    "mode": "Remote",
+    "location": "Bengaluru (Remote)",
+    "stipend": 18000,
+    "duration": "3 months",
+    "deadline": "2027-01-20",
+    "postedDate": "2026-12-22",
+    "skills": ["HTML5", "CSS3", "JavaScript", "Accessibility"],
+    "summary": "Build accessible student dashboard views and responsive card components without heavy frameworks.",
+    "description": "Join the BrightGrid product engineering team to craft responsive interfaces for our learning platform. You will translate design mockups into semantic HTML, maintain clean CSS design tokens, and write modular JavaScript.",
+    "highlights": [
+      "Pair-program weekly with a senior frontend mentor",
+      "Ship accessible WCAG AA components used by real learners",
+      "Participate in code reviews and sprint demos"
+    ]
+  },
+  {
+    "id": "int-102",
+    "title": "Full Stack Web Intern",
+    "company": "Kaveri Cloud Tech",
+    "initials": "KC",
+    "color": "#0f766e",
+    "domain": "Full Stack",
+    "mode": "Hybrid",
+    "location": "Chennai, TN",
+    "stipend": 22000,
+    "duration": "6 months",
+    "deadline": "2027-01-12",
+    "postedDate": "2026-12-24",
+    "skills": ["JavaScript", "Node.js", "REST APIs", "SQL"],
+    "summary": "Contribute to internal workflow tools across frontend forms, API endpoints, and database queries.",
+    "description": "Work directly with full-stack engineers at Kaveri Cloud Tech to build customer onboarding flows. You will connect responsive UI forms to Node.js REST APIs and write simple SQL reports.",
+    "highlights": [
+      "Own one end-to-end feature from brief to deployment",
+      "Learn API error handling, validation, and automated testing",
+      "Flexible hybrid schedule (2 days in office)"
+    ]
+  },
+  {
+    "id": "int-103",
+    "title": "UI/UX Design Intern",
+    "company": "PixelCraft Studio",
+    "initials": "PC",
+    "color": "#7c3aed",
+    "domain": "Design",
+    "mode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 15000,
+    "duration": "3 months",
+    "deadline": "2027-01-28",
+    "postedDate": "2026-12-19",
+    "skills": ["Figma", "Wireframing", "Prototyping", "Color Contrast"],
+    "summary": "Design mobile-first flows, reusable component kits, and usability test scripts for SaaS apps.",
+    "description": "Collaborate with researchers and engineers to polish user journeys across web and mobile. You will create interactive prototypes in Figma and document spacing, typography, and accessibility specs.",
+    "highlights": [
+      "Build a live design system case study for your portfolio",
+      "Shadow real user interview sessions",
+      "Direct feedback from lead product designers"
+    ]
+  },
+  {
+    "id": "int-104",
+    "title": "Data Analytics Intern",
+    "company": "Northstar Metrics",
+    "initials": "NM",
+    "color": "#0369a1",
+    "domain": "Data Science",
+    "mode": "Hybrid",
+    "location": "Hyderabad, TS",
+    "stipend": 20000,
+    "duration": "4 months",
+    "deadline": "2027-01-15",
+    "postedDate": "2026-12-23",
+    "skills": ["Python", "SQL", "Pandas", "Data Visualization"],
+    "summary": "Clean product usage datasets and create clear weekly dashboards for operations teams.",
+    "description": "Turn raw event logs into actionable insights at Northstar Metrics. You will write SQL queries, clean CSV datasets in Python, and present trend summaries to stakeholders.",
+    "highlights": [
+      "Analyze realistic multi-table product datasets",
+      "Learn dashboard storytelling for non-technical teams",
+      "Structured mentorship and mid-term feedback"
+    ]
+  },
+  {
+    "id": "int-105",
+    "title": "Backend API Intern",
+    "company": "SwiftLedger Systems",
+    "initials": "SL",
+    "color": "#b45309",
+    "domain": "Backend",
+    "mode": "On-site",
+    "location": "Coimbatore, TN",
+    "stipend": 16000,
+    "duration": "6 months",
+    "deadline": "2027-02-05",
+    "postedDate": "2026-12-18",
+    "skills": ["Node.js", "Express", "PostgreSQL", "Git"],
+    "summary": "Help design, document, and test REST APIs powering invoicing and inventory modules.",
+    "description": "Support the core platform team by implementing CRUD endpoints, improving validation messages, and writing OpenAPI documentation.",
+    "highlights": [
+      "Hands-on experience with relational schema design",
+      "Practice Git workflows, pull requests, and CI checks",
+      "Opportunity for a pre-placement offer"
+    ]
+  },
+  {
+    "id": "int-106",
+    "title": "Cloud & DevOps Intern",
+    "company": "Skyline Infra",
+    "initials": "SI",
+    "color": "#0e7490",
+    "domain": "Cloud",
+    "mode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 25000,
+    "duration": "4 months",
+    "deadline": "2027-01-10",
+    "postedDate": "2026-12-25",
+    "skills": ["Linux", "Docker", "GitHub Actions", "CI/CD"],
+    "summary": "Automate build pipelines, monitor staging environments, and improve deployment documentation.",
+    "description": "Work alongside site reliability engineers to keep web services fast and reliable. You will maintain GitHub Actions workflows, containerize sample apps, and write clear runbooks.",
+    "highlights": [
+      "Build real CI/CD pipelines from scratch",
+      "Learn observability basics and incident retrospectives",
+      "Certification voucher sponsored after completion"
+    ]
+  },
+  {
+    "id": "int-107",
+    "title": "Mobile Web & PWA Intern",
+    "company": "PulseCart Retail",
+    "initials": "PR",
+    "color": "#be123c",
+    "domain": "Mobile",
+    "mode": "Hybrid",
+    "location": "Pune, MH",
+    "stipend": 19000,
+    "duration": "3 months",
+    "deadline": "2027-01-25",
+    "postedDate": "2026-12-21",
+    "skills": ["Responsive CSS", "JavaScript", "PWA", "Performance"],
+    "summary": "Optimize checkout pages and offline caching for mobile shoppers on low-bandwidth networks.",
+    "description": "Focus on fast, resilient mobile web experiences at PulseCart. You will run Lighthouse audits, trim layout shifts, and ensure touch targets meet accessibility standards.",
+    "highlights": [
+      "Measure and improve Core Web Vitals on real pages",
+      "Collaborate closely with QA across iOS and Android",
+      "Stipend plus home-office setup allowance"
+    ]
+  },
+  {
+    "id": "int-108",
+    "title": "Cybersecurity Analyst Intern",
+    "company": "ShieldCore Tech",
+    "initials": "SC",
+    "color": "#334155",
+    "domain": "Security",
+    "mode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 21000,
+    "duration": "5 months",
+    "deadline": "2027-01-18",
+    "postedDate": "2026-12-20",
+    "skills": ["Web Security", "OWASP", "HTTP", "Risk Reporting"],
+    "summary": "Review web apps for common OWASP risks and help developers fix configuration issues.",
+    "description": "Learn practical application security by reviewing test environments, documenting findings clearly, and verifying patches alongside engineering teams.",
+    "highlights": [
+      "Guided labs covering XSS, CSRF, and auth hygiene",
+      "Write clear, developer-friendly security reports",
+      "Weekly Q&A with security architects"
+    ]
+  },
+  {
+    "id": "int-109",
+    "title": "Junior QA & Accessibility Intern",
+    "company": "CivicFlow Digital",
+    "initials": "CF",
+    "color": "#15803d",
+    "domain": "Design",
+    "mode": "On-site",
+    "location": "Kochi, KL",
+    "stipend": 14000,
+    "duration": "3 months",
+    "deadline": "2027-02-01",
+    "postedDate": "2026-12-17",
+    "skills": ["Manual Testing", "WCAG", "Keyboard Navigation", "Bug Tracking"],
+    "summary": "Verify keyboard focus, screen reader labels, and responsive layouts across public service portals.",
+    "description": "Help CivicFlow ensure every citizen can use our web applications smoothly. You will run structured checklists across mobile, tablet, and desktop breakpoints.",
+    "highlights": [
+      "Hands-on testing with keyboard and screen readers",
+      "Learn clear bug reproduction and triage skills",
+      "Supportive, beginner-friendly engineering culture"
+    ]
+  }
+]
